@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="LUMEN SIGNALS — an immersive light installation exploring natural systems, signals, sound and movement.">
+<title>LUMEN SIGNALS — Immersive Light Installation</title>
+<style>
+:root{--black:#020806;--green:#9cf5b5;--text:#edf5ee;--muted:#c3d3c7;--line:rgba(115,220,148,.42)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--black);color:var(--text);font-family:Georgia,"Times New Roman",serif}
+a{color:inherit;text-decoration:none}
+.wrap{width:calc(100% - 10.8%);max-width:1400px;margin:auto}
+header{height:405px;min-height:405px;position:relative;background:#04100a;overflow:hidden}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+header:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,8,5,.72),rgba(0,8,5,.12) 68%,rgba(0,8,5,.08)),linear-gradient(0deg,rgba(0,8,5,.3),transparent 45%)}
+.nav{position:absolute;z-index:3;left:0;right:0;top:0;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 2.2%;border-bottom:1px solid rgba(140,225,164,.2);font-family:Arial,sans-serif}
+.brand{display:flex;align-items:center;gap:18px;font-size:22px;letter-spacing:.23em;white-space:nowrap}
+.moth{width:112px;height:48px;filter:drop-shadow(0 0 4px #9affb6)}
+.navlinks{display:flex;gap:clamp(14px,3vw,48px);font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+.navlinks a:hover{color:var(--green)}
+.hero-copy{position:absolute;z-index:2;left:5.4%;top:110px}
+.kicker,.section-title,.card-title,.meta{font-family:Arial,sans-serif;text-transform:uppercase;letter-spacing:.24em}
+.kicker{font-size:13px;letter-spacing:.28em}
+h1{font-weight:400;font-size:clamp(56px,5.4vw,82px);letter-spacing:.18em;line-height:.92;margin:20px 0 12px}
+.tagline{font-style:italic;font-size:24px;margin:0}
+.accent-line{width:58px;height:1px;background:#a1ffc0;box-shadow:0 0 12px #6eff9b;margin:28px 0}
+.meta{font-size:11px;letter-spacing:.22em}
+section{border-top:1px solid var(--line)}
+.concept{min-height:190px;display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden}
+.concept-copy{padding:30px 0 28px 5.4%;max-width:490px;position:relative;z-index:1}
+.section-title{font-size:14px;letter-spacing:.3em;margin:0 0 25px}
+.concept-copy p{font-size:15px;line-height:1.5;margin:0;max-width:390px}
+.concept-art{position:absolute;left:25%;top:0;width:75%;height:100%;display:grid;grid-template-columns:1fr 1fr;opacity:.94}
+.concept-art img{width:100%;height:100%;object-fit:cover;min-width:0}
+.concept-art:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#020806 0%,rgba(2,8,6,.08) 45%,rgba(2,8,6,.05))}
+.experience{position:absolute;z-index:2;right:5.4%;top:31px;width:28%;max-width:360px}
+.experience p{font-size:15px;line-height:1.5;margin:0}
+.process{padding:14px 5.4% 22px;position:relative;background:linear-gradient(90deg,rgba(0,8,5,.96),rgba(0,8,5,.86)),url('assets/hero-ruins.jpg') center 62%/cover}
+.process .section-title{margin:0 0 15px}
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:3.2%}
+.process-card{min-width:0}
+.process-card img{display:block;width:100%;height:108px;object-fit:cover;border:1px solid rgba(139,235,164,.35)}
+.card-title{font-size:12px;letter-spacing:.17em;margin:8px 0 2px}
+.card-sub{font-size:12px;color:#d4e3d7;margin:0}
+.installation{padding:18px 4% 18px 5.4%;display:grid;grid-template-columns:26% 1fr;gap:3%;align-items:center;background:linear-gradient(90deg,rgba(0,8,5,.94),rgba(0,8,5,.76)),url('assets/hero-ruins.jpg') center/cover}
+.install-copy .section-title{margin:0 0 20px}
+.install-copy p{font-size:14px;line-height:1.45;margin:0 0 16px;max-width:310px}
+.explore{display:inline-block;border:1px solid #8fe7a8;padding:9px 17px;font:10px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.acts{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.act{border:1px solid rgba(139,235,164,.35);position:relative;min-width:0;height:172px;overflow:hidden;background:#07120b}
+.act img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.act:hover img{transform:scale(1.06)}
+.act:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(0,8,5,.95))}
+.act-label{position:absolute;z-index:1;bottom:10px;left:4px;right:4px;text-align:center;font:10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.act-label small{display:block;font-size:9px;margin-top:6px;letter-spacing:.13em}
+.notes{padding:44px 5.4%;background:#030a06}
+.notes-intro{max-width:760px;margin-bottom:22px;color:var(--muted);line-height:1.6}
+.notes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.note{border:1px solid rgba(139,235,164,.3);padding:17px;background:rgba(10,28,15,.55)}
+.note .number{font:10px Arial,sans-serif;letter-spacing:.2em;color:var(--green)}
+.note h3{font-size:19px;font-weight:400;margin:8px 0}
+.note p{font-size:13px;line-height:1.5;color:#c2d2c6;margin:0}
+.tags{font:10px Arial,sans-serif;letter-spacing:.08em;color:#c9e6d0;margin-top:10px}
+.gallery{padding:40px 5.4%}
+.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.photo-slot{height:160px;border:1px dashed rgba(139,235,164,.4);display:grid;place-content:center;text-align:center;color:#dceee0;background:rgba(10,26,15,.5);font-size:14px}
+.photo-slot small{display:block;color:#9bb6a1;font:10px Arial,sans-serif;letter-spacing:.12em;margin-top:7px}
+footer{padding:25px 5.4%;font:10px Arial,sans-serif;letter-spacing:.2em;color:#9db4a2;border-top:1px solid var(--line)}
+@media(max-width:850px){.navlinks{gap:12px;font-size:9px}.brand{font-size:15px;gap:8px}.moth{width:65px}.experience{width:32%;right:4%}.concept-copy{max-width:45%}.installation{grid-template-columns:1fr}.acts{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){.wrap{width:calc(100% - 28px)}header{height:570px}.nav{height:auto;min-height:66px;align-items:flex-start;padding-top:10px;flex-direction:column}.navlinks{width:100%;justify-content:space-between;padding-bottom:10px;font-size:8px}.brand{font-size:14px}.moth{width:45px;height:28px}.hero-copy{left:5%;top:170px}.kicker{font-size:10px}h1{font-size:52px}.tagline{font-size:19px}.concept{display:block;min-height:330px}.concept-copy{padding:25px 5%;max-width:85%}.concept-art{left:0;top:110px;width:100%;height:220px;opacity:.55}.experience{top:185px;right:5%;width:48%}.process{padding:20px 5%}.process-grid{grid-template-columns:repeat(2,1fr);gap:18px}.installation{padding:24px 5%}.acts{grid-template-columns:repeat(2,1fr)}.act{height:155px}.notes-grid,.photo-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.act img{transition:none}}
+</style>
+</head>
+<body>
+<header id="top">
+<img class="hero-bg" src="assets/hero-ruins.jpg" alt="Ancient forest ruins glowing with neural light pathways and signal waves">
+<nav class="nav">
+<a class="brand" href="#top">
+<svg class="moth" viewBox="0 0 120 55" fill="none" stroke="#b4f7c2" stroke-width="1.1" aria-label="Moth emblem"><path d="M60 26 18 5 4 25 42 34 60 26 78 34 116 25 102 5 60 26ZM60 26 51 50 60 43 69 50 60 26M55 20 43 3M65 20 77 3M60 18V8M44 34 32 45M76 34 88 45"/></svg>
+LUMEN SIGNALS
+</a>
+<div class="navlinks"><a href="#concept">Portfolio</a><a href="#concept">Concept</a><a href="#process">Process</a><a href="#installation">The installation</a><a href="#notes">Methods</a><a href="#gallery">Gallery</a></div>
+</nav>
+<div class="hero-copy">
+<div class="kicker">An immersive light installation</div>
+<h1>LUMEN<br>SIGNALS</h1>
+<p class="tagline">Seeing the unseen.</p>
+<div class="accent-line"></div>
+<div class="meta">Light · Sound · Movement · Signal · Ecology</div>
+</div>
+</header>
+
+<section class="concept" id="concept">
+<div class="concept-art"><img src="assets/neural-network.jpg" alt="Glowing neural network detail"><img src="assets/moth-wing.jpg" alt="Iridescent moth wing texture"></div>
+<div class="concept-copy"><h2 class="section-title">The concept</h2><p>LUMEN SIGNALS is an interactive art installation that explores the communication systems of the natural world — the unseen signals, networks, and intelligence that connect living things.</p></div>
+<div class="experience"><h2 class="section-title">The experience</h2><p>A multi-sensory environment of projection, light, sound, and wearable sculpture that transforms a space into a living, responsive ecosystem.</p></div>
+</section>
+
+<section class="process" id="process">
+<h2 class="section-title">The process</h2>
+<div class="process-grid">
+<article class="process-card"><img src="assets/electronics.jpg" alt="Electronics and microcontroller"><h3 class="card-title">Electronics</h3><p class="card-sub">Sensing · Control · Movement</p></article>
+<article class="process-card"><img src="assets/wearable.jpg" alt="Iridescent wearable sculpture"><h3 class="card-title">Wearable sculpture</h3><p class="card-sub">Antennae · Wings · Light</p></article>
+<article class="process-card"><img src="assets/sound-wave.jpg" alt="Sound waveform"><h3 class="card-title">Sound design</h3><p class="card-sub">Field Recordings · Synthesis · Spatial Audio</p></article>
+<article class="process-card"><img src="assets/visual-network.jpg" alt="Glowing neural visual network"><h3 class="card-title">Visual programming</h3><p class="card-sub">Generative Visuals · Neural Networks · Signals</p></article>
+</div>
+</section>
+
+<section class="installation" id="installation">
+<div class="install-copy"><h2 class="section-title">The installation</h2><p>A six-act journey from dormancy to transformation, where signals awaken the forest, activate the ruins, and reveal a larger, interconnected system.</p><a class="explore" href="#acts">Explore the six acts&nbsp; →</a></div>
+<div class="acts" id="acts">
+<div class="act"><img src="assets/act-1.jpg" alt="Dormant forest ruins"><div class="act-label">Act I<small>Dormant world</small></div></div>
+<div class="act"><img src="assets/act-2.jpg" alt="Signal rising through forest"><div class="act-label">Act II<small>The signal</small></div></div>
+<div class="act"><img src="assets/act-3.jpg" alt="Glowing network pathways"><div class="act-label">Act III<small>The network</small></div></div>
+<div class="act"><img src="assets/act-4.jpg" alt="Forest awakening"><div class="act-label">Act IV<small>The infiltration</small></div></div>
+<div class="act"><img src="assets/act-5.jpg" alt="Prismatic transformation"><div class="act-label">Act V<small>The transforming</small></div></div>
+<div class="act"><img src="assets/act-6.jpg" alt="Luminous portal in the forest"><div class="act-label">Act VI<small>Lumen signals</small></div></div>
+</div>
+</section>
+
+<section class="notes" id="notes">
+<h2 class="section-title">Studio notes / Methods</h2>
+<p class="notes-intro">The installation is built through hands-on experimentation across electronics, code, sound, wearable construction and visual systems.</p>
+<div class="notes-grid">
+<article class="note"><div class="number">01 / MICROCONTROLLER</div><h3>ESP32-WROOM-32UE</h3><p>Microcontroller used to coordinate physical inputs and outputs, including servo movement, sensor readings and planned lighting control.</p><div class="tags">GPIO · PWM · Sensor inputs</div></article>
+<article class="note"><div class="number">02 / SENSING</div><h3>Microphones, touch & IMU</h3><p>Microphone input is explored for sound-responsive antenna movement. Touch sensors and a 6-DOF IMU provide additional interaction possibilities.</p><div class="tags">Audio input · Touch · Motion</div></article>
+<article class="note"><div class="number">03 / MOTION</div><h3>Dual SG90 servos</h3><p>Two micro servos move the moth antennae in synchronized and opposing sequences, driven by ESP32 control signals.</p><div class="tags">Servo control · GPIO 18 / 19 prototype</div></article>
+<article class="note"><div class="number">04 / LIGHT</div><h3>Addressable LEDs</h3><p>LED strips and small costume lights are part of the physical visual system. Power distribution and data signaling are tested separately.</p><div class="tags">5V LED systems · Data · Common ground</div></article>
+<article class="note"><div class="number">05 / AUDIO & VISUALS</div><h3>Python, Pygame & NumPy</h3><p>Audio experiments and generative visuals explore frequency layers, pulses, particles and pathways that respond to sound.</p><div class="tags">Python · Pygame · NumPy · FFT</div></article>
+<article class="note"><div class="number">06 / FABRICATION</div><h3>Wearable construction</h3><p>Lightweight rods, fabric, organza, feathers and found materials are explored for the moth antennae and wing structures.</p><div class="tags">Wearable sculpture · Material tests</div></article>
+</div>
+</section>
+
+<section class="gallery" id="gallery">
+<h2 class="section-title">Personal documentation</h2>
+<p class="notes-intro">Replace these placeholders with photographs of your own build, experiments and installation tests.</p>
+<div class="photo-grid">
+<div class="photo-slot">Your ESP32 build<small>Microcontroller · wiring · sensors</small></div>
+<div class="photo-slot">Your completed antennae<small>Servo movement prototype</small></div>
+<div class="photo-slot">Your wing construction<small>Materials · framework · fabrication</small></div>
+</div>
+</section>
+<footer>LUMEN SIGNALS · Independent art & technology · Work in progress</footer>
+</body>
+</html>
